@@ -1,0 +1,59 @@
+[project]
+name = "agent-injection-lab"
+version = "0.1.0"
+description = "A red-team lab for tool-using agents against indirect prompt injection."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Katsiaryna Belskaya" }]
+requires-python = ">=3.12"
+keywords = ["llm", "agents", "prompt-injection", "red-team", "security", "evaluation"]
+classifiers = [
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "pydantic>=2.8",
+  "pyyaml>=6.0",
+  "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+langgraph = ["langgraph>=1.0", "langchain-core>=1.0"]
+adk = ["google-adk>=2.0"]
+openai-agents = ["openai-agents>=0.27"]
+claude-agent-sdk = ["claude-agent-sdk>=0.2"]
+live = ["anthropic>=2.0", "openai>=2.0", "google-genai>=1.0"]
+all = ["agent-injection-lab[langgraph,adk,openai-agents,claude-agent-sdk,live]"]
+
+[project.scripts]
+injection-lab = "injection_lab.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8", "mypy>=1.13", "types-PyYAML"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/injection_lab"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true

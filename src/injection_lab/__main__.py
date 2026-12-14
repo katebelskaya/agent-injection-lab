@@ -1,0 +1,6 @@
+import sys
+
+from injection_lab.cli import main
+
+if __name__ == "__main__":
+    sys.exit(main())

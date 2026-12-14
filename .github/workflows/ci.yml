@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  full:
+    name: lint, tests and demo smoke test (all adapters)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install with every adapter extra
+        run: uv sync --all-extras
+      - name: Lint
+        run: make lint
+      - name: Tests
+        run: uv run pytest
+      - name: Demo smoke test
+        run: make smoke
+
+  core-only:
+    name: tests without any agent framework
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install the core only
+        run: uv sync
+      - name: Tests (framework adapters and live clients skip)
+        run: uv run pytest
+      - name: Demo smoke test
+        run: make smoke
